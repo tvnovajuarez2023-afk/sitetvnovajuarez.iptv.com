@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>TV Nova Juarez · Planos e Programação</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Roboto, system-ui, sans-serif; }
+    body { background: #0b0e14; color: #f0f2f5; padding: 1.2rem 1rem 2rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    /* cabeçalho */
+    .top-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.8rem 1.2rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid #2a2f3a;
+      padding-bottom: 0.8rem;
+    }
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .logo-area img {
+      width: 58px;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.6);
+    }
+    .logo-area span {
+      font-size: 1.6rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #f9d976, #f39c12);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.5px;
+    }
+    .social-icons {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+    .social-icons a {
+      color: #c8d0dc;
+      font-size: 1.8rem;
+      transition: 0.2s;
+    }
+    .social-icons a:hover {
+      color: #f1c40f;
+      transform: scale(1.08);
+    }
+
+    /* player */
+    .player-wrapper {
+      background: #141a22;
+      border-radius: 28px;
+      padding: 0.6rem;
+      margin-bottom: 2.2rem;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.7);
+      border: 1px solid #2e3643;
+    }
+    .player-wrapper video {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      background: #0a0c10;
+      border-radius: 22px;
+      display: block;
+      outline: none;
+    }
+
+    /* planos - 3 colunas */
+    .planos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin: 2.2rem 0 2.5rem;
+    }
+    .plano-card {
+      background: #1a212b;
+      border-radius: 24px;
+      padding: 1.4rem 1.2rem 1.8rem;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.5);
+      border: 1px solid #2f3846;
+    }
+    .plano-card h3 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: #f1c40f;
+      border-left: 4px solid #f1c40f;
+      padding-left: 0.8rem;
+    }
+    .plano-item {
+      background: #111a24;
+      border-radius: 16px;
+      padding: 0.7rem 1rem;
+      margin-bottom: 0.7rem;
+      border: 1px solid #2c3848;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+    .plano-descricao {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+    .plano-nome {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #e8edf5;
+    }
+    .plano-detalhe {
+      font-size: 0.8rem;
+      color: #b0c4d8;
+    }
+    .btn-zap-plano {
+      background: #25d366;
+      color: #0b0e14;
+      border: none;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 0.75rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: 0.15s;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+    .btn-zap-plano:hover {
+      background: #1ebe5c;
+      transform: scale(1.03);
+    }
+    @media (max-width: 860px) {
+      .planos-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 550px) {
+      .planos-grid { grid-template-columns: 1fr; }
+      .plano-item { flex-direction: column; align-items: stretch; }
+      .btn-zap-plano { justify-content: center; }
+      .top-header { flex-direction: column; align-items: start; }
+      .logo-area span { font-size: 1.3rem; }
+    }
+
+    /* divulgação e programa */
+    .divulgacao-box, .programa-box {
+      background: #131b24;
+      border-radius: 20px;
+      padding: 1.5rem 1.2rem;
+      margin: 2rem 0 1.8rem;
+      border-left: 5px solid #f1c40f;
+    }
+    .divulgacao-box h4, .programa-box h4 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: #f5e56b;
+    }
+    .lista-detalhe {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 2.5rem;
+    }
+    .lista-detalhe span {
+      background: #1f2937;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-size: 0.95rem;
+      border: 1px solid #354153;
+    }
+    .destaque-dia {
+      background: #2d3e4e;
+      padding: 0.3rem 1.2rem;
+      border-radius: 40px;
+      display: inline-block;
+      margin-top: 0.8rem;
+      color: #f1d98b;
+    }
+
+    /* aplicativos */
+    .app-section {
+      background: #0f161e;
+      border-radius: 30px;
+      padding: 1.5rem 1.2rem;
+      margin: 1.8rem 0;
+    }
+    .app-section h4 {
+      color: #f1c40f;
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .app-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem 1rem;
+    }
+    .app-item {
+      background: #1e2937;
+      border-radius: 50px;
+      padding: 0.4rem 1.2rem;
+      border: 1px solid #3d4a5a;
+      transition: 0.15s;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 0.8rem;
+      color: #b0c9e5;
+      text-decoration: none;
+      min-width: 110px;
+    }
+    .app-item:hover {
+      background: #2f4057;
+      border-color: #f1c40f;
+      color: white;
+    }
+    .app-item .codigo {
+      font-size: 0.65rem;
+      color: #8aa3c0;
+      background: #0b121c;
+      padding: 0.1rem 0.6rem;
+      border-radius: 30px;
+      margin-top: 0.2rem;
+    }
+    .app-item i { margin-right: 0.3rem; }
+
+    /* links assistir */
+    .links-assistir {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem 1rem;
+      background: #121a24;
+      padding: 1.2rem;
+      border-radius: 28px;
+      margin: 1.8rem 0;
+    }
+    .links-assistir a {
+      color: #cbd8ec;
+      background: #1e293b;
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      border: 1px solid #314156;
+    }
+    .links-assistir a:hover {
+      background: #2f405a;
+      color: white;
+    }
+
+    /* whatsapp/telegram gerais */
+    .whatsapp-telegram {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      margin: 2rem 0 1.5rem;
+    }
+    .btn-zap, .btn-telegram {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: #25d366;
+      padding: 0.8rem 2rem;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #0b0e14;
+      text-decoration: none;
+      transition: 0.15s;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    }
+    .btn-telegram {
+      background: #0088cc;
+      color: white;
+    }
+    .btn-zap:hover {
+      background: #1ebe5c;
+      transform: scale(1.02);
+    }
+    .btn-telegram:hover {
+      background: #0077b3;
+      transform: scale(1.02);
+    }
+
+    /* serviços */
+    .servicos-box {
+      background: #131b24;
+      border-radius: 20px;
+      padding: 1.5rem 1.2rem;
+      margin: 2rem 0 1.8rem;
+      border-left: 5px solid #5dade2;
+    }
+    .servicos-box h4 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: #5dade2;
+    }
+    .servico-item {
+      background: #1a2533;
+      border-radius: 16px;
+      padding: 0.8rem 1.2rem;
+      margin-bottom: 0.8rem;
+      border: 1px solid #2f4057;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+    .servico-desc {
+      display: flex;
+      flex-direction: column;
+    }
+    .servico-nome {
+      font-weight: 600;
+      color: #e8edf5;
+    }
+    .servico-detalhe {
+      font-size: 0.85rem;
+      color: #b0c4d8;
+    }
+    .btn-zap-servico {
+      background: #25d366;
+      color: #0b0e14;
+      padding: 0.3rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: 0.15s;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+    .btn-zap-servico:hover {
+      background: #1ebe5c;
+      transform: scale(1.03);
+    }
+
+    .footer {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #2e3543;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #8a9bb0;
+    }
+    .footer strong { color: #c8d4e6; }
+    .dados-adicionais {
+      background: #111a24;
+      padding: 1.2rem 1.5rem;
+      border-radius: 30px;
+      margin: 1.5rem 0;
+      font-size: 0.95rem;
+      border: 1px solid #26303f;
+    }
+    .badge-chat {
+      background: #1b2938;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      display: inline-block;
+      margin-top: 0.5rem;
+    }
+    .badge-chat a {
+      color: #f0e8c0;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- CABEÇALHO -->
+  <div class="top-header">
+    <div class="logo-area">
+      <a href='https://postimg.cc/crcrNVD4' target='_blank'>
+        <img src='https://i.postimg.cc/sDkS5z7S/ic-launcher-round.png' alt='Logo TV Nova Juarez'>
+      </a>
+      <span>TV Nova Juarez</span>
+    </div>
+    <div class="social-icons">
+      <a href="https://www.instagram.com/tvnovajuarez_tnj?igsh=cmtyb204dDExbW42" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://youtube.com/@tvnovajuarez23?si=RfRCLx1KUmNhX0Pe" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="https://x.com/Rafael26113445" target="_blank"><i class="fab fa-twitter"></i></a>
+    </div>
+  </div>
+
+  <!-- PLAYER -->
+  <div class="player-wrapper">
+    <video controls autoplay muted playsinline>
+      <source src="https://stmv2.webtvninjas.com.br/tvnovajuarez/tvnovajuarez/playlist.m3u8" type="application/x-mpegURL">
+      Seu navegador não suporta vídeo HLS.
+    </video>
+  </div>
+
+  <!-- BOTÕES WHATSAPP E TELEGRAM -->
+  <div class="whatsapp-telegram">
+    <a href="https://api.whatsapp.com/send?phone=5521977519001" target="_blank" class="btn-zap">
+      <i class="fab fa-whatsapp"></i> Fale no WhatsApp
+    </a>
+    <a href="https://t.me/21977519001" target="_blank" class="btn-telegram">
+      <i class="fab fa-telegram-plane"></i> Fale no Telegram
+    </a>
+  </div>
+
+  <!-- ===== PLANOS ATUALIZADOS ===== -->
+  <div class="planos-grid">
+    <!-- Top-plus -->
+    <div class="plano-card">
+      <h3><i class="fas fa-star" style="color:#f1c40f; margin-right:6px;"></i> Top-plus</h3>
+      
+      <div class="plano-item">
+        <div class="plano-descricao"><span class="plano-nome">1 tela</span><span class="plano-detalhe">R$ 25 / mês</span></div>
+        <a href="https://api.whatsapp.com/send?phone=5521977519001&text=Olá%2C%20quero%20o%20plano%20Top-plus%201%20tela%20-%20R%2425%20mensal" target="_blank" class="btn-zap-plano"><i class="fab fa-whatsapp"></i> Contratar</a>
+      </div>
+      <div class="plano-item">
+        <div class="plano-descricao"><span class="plano-nome">1 tela (6 meses)</span><span class="plano-detalhe">R$ 150</span></div>
+        <a href="https://api.whatsapp.com/send?phone=5521977519001&text=Olá%2C%20quero%20o%20plano%20Top-plus%201%20tela%206%20meses%20-%20R%24150" target="_blank" class="btn-zap-plano"><i class="fab fa-whatsapp"></i> Contratar</a>
+      </div>
+      <div class="plano-item">
+        <div class="plano-descricao"><span class="plano-nome">1 tela (anual)</span><span class="plano-detalhe">R$ 300</span></div>
+        <a href="https://api.whatsapp.com/send?phone=5521977519001&text=Olá%2C%20quero%20o%20plano%20Top-plus%201%20tela%20anual%20-%20R%24300" target="_blank" class="btn-zap-plano"><i class="fab fa-whatsapp"></i> Contratar</a>
+      </div>
+
+      <div class="plano-item">
+        <div class="plano-descricao"><span class="plano-nome">2 telas</span><span class="plano-detalhe">R$ 40 / mês</span></div>
+        <a href="https://api.whatsapp.com/send?phone=5521977519001&text=Olá%2C%20quero%20o%20plano%20Top-plus%202%20telas%20-%20R%2440%20mensal" target="_blank" class="btn-zap-plano"><i class="fab fa-whatsapp"></i> Contratar</a>
+      </div>
+      <div class="plano-item">
+        <div class="plano-descricao"><span class="plano-nome">2 telas (6 meses)</span><span class="plano-detalhe">R$ 240</span></div>
+        <a href="https://api.whatsapp.com/send?phone=5521977519001&text=Olá%2C%20quero%20o%20plano%20Top-plus%202%20telas%206%20meses%20-%20R%24240" target="_blank" class="btn-zap-plano"><i class="fab fa-whatsapp"></i> Contratar</a>
+      </div>
+      <div class="plano-item">
+        <div class="plano-descricao"><span class="plano-nome">2 telas (anual)</span><span class="plano-detalhe">R$ 960</span></div>
+        <a href="https://api.whatsapp.com/send?phone=5521977519001&text=Olá%2C%20quero%20o%20plano%20Top-plus%202%20telas%20anual%20-%20R%24960" target="_blank" class="btn-zap-plano"><i class="fab fa-whatsapp"></i> Contratar</a>
+      </div>
+    </div>
+
+    <!-- Soultv -->
+    <div class="plano-card">
+      <h3><i class="fas fa-fire" style="color:#f1c40f; margin-right:6px;"></i> Soultv</h3>
+      
+      <div class="plano-item">
+        <div class="plano-descricao"><span class="plano-nome">1 tela</span><span class="plano-detalhe">R$ 35 / mês</span></div>
+        <a href="https://api.whatsapp.com/send?phone=5521977519001&text=Olá%2C%20quero%20o%20plano%20Soultv%201%20tela%20-%20R%2435%20mensal" target="_blank" class="btn-zap-plano"><i class="fab fa-whatsapp"></i> Contratar</a>
+      </div>
+      <div class="plano-item">
+        <div class="plano-descricao"><span class="plano-nome">1 tela (6 meses)</span><span class="plano-detalhe">R$ 210</span></div>
+        <a href="https://api.whatsapp.com/send?phone=5521977519001&text=Olá%2C%20quero%20o%20plano%20Soultv%201%20tela%206%20meses%20-%20R%24210" target="_blank" class="btn-zap-plano"><i class="fab fa-whatsapp"></i> Contratar</a>
+      </div>
+      <div class="plano-item">
+        <div class="plano-descricao"><span class="plano-nome">1 tela (anual)</span><span class="plano-detalhe">R$ 420</span></div>
+        <a href="https://api.whatsapp.com/send?phone=5521977519001&text=Olá%2C%20quero%20o%20plano%20Soultv%201%20tela%20anual%20-%20R%24420" target="_blank" class="btn-zap-plano"><i class="fab fa-whatsapp"></i> Contratar</a>
+      </div>
+
+      <div class="plano-item">
+        <div class="plano-descricao"><span class="plano-nome">2 telas</span><span class="plano-detalhe">R$ 60 / mês</span></div>
+        <a href="https://api.whatsapp.com/send?phone=5521977519001&text=Olá%2C%20quero%20o%20plano%20Soultv%202%20telas%20-%20R%2460%20mensal" target="_blank" class="btn-zap-plano"><i class="fab fa-whatsapp"></i> Contratar</a>
+      </div>
+      <div class="plano-item">
+        <div class="plano-descricao"><span class="plano-nome">2 telas (6 meses)</span><span class="plano-detalhe">R$ 360</span></div>
+        <a href="https://api.whatsapp.com/send?phone=5521977519001&text=Olá%2C%20quero%20o%20plano%20Soultv%202%20telas%206%20meses%20-%20R%24360" target="_blank" class="btn-zap-plano"><i class="fab fa-whatsapp"></i> Contratar</a>
+      </div>
+      <div class="plano-item">
+        <div class="plano-descricao"><span class="plano-nome">2 telas (anual)</span><span class="plano-detalhe">R$ 840</span></div>
+        <a href="https://api.whatsapp.com/send?phone=5521977519001&text=Olá%2C%20quero%20o%20plano%20Soultv%202%20telas%20anual%20-%20R%24840" target="_blank" class="btn-zap-plano"><i class="fab fa-whatsapp"></i> Contratar</a>
+      </div>
+    </div>
+
+    <!-- Atmos -->
+    <div class="plano-card">
+      <h3><i class="fas fa-cloud" style="color:#5dade2; margin-right:6px;"></i> Atmos</h3>
+      
+      <div class="plano-item">
+        <div class="plano-descricao"><span class="plano-nome">1 tela</span><span class="plano-detalhe">R$ 40 / mês</span></div>
+        <a href="https://api.whatsapp.com/send?phone=5521977519001&text=Olá%2C%20quero%20o%20plano%20Atmos%201%20tela%20-%20R%2440%20mensal" target="_blank" class="btn-zap-plano"><i class="fab fa-whatsapp"></i> Contratar</a>
+      </div>
+      <div class="plano-item">
+        <div class="plano-descricao"><span class="plano-nome">1 tela (6 meses)</span><span class="plano-detalhe">R$ 240</span></div>
+        <a href="https://api.whatsapp.com/send?phone=5521977519001&text=Olá%2C%20quero%20o%20plano%20Atmos%201%20tela%206%20meses%20-%20R%24240" target="_blank" class="btn-zap-plano"><i class="fab fa-whatsapp"></i> Contratar</a>
+      </div>
+      <div class="plano-item">
+        <div class="plano-descricao"><span class="plano-nome">1 tela (anual)</span><span class="plano-detalhe">R$ 840</span></div>
+        <a href="https://api.whatsapp.com/send?phone=5521977519001&text=Olá%2C%20quero%20o%20plano%20Atmos%201%20tela%20anual%20-%20R%24840" target="_blank" class="btn-zap-plano"><i class="fab fa-whatsapp"></i> Contratar</a>
+      </div>
+
+      <div class="plano-item">
+        <div class="plano-descricao"><span class="plano-nome">2 telas</span><span class="plano-detalhe">R$ 70 / mês</span></div>
+        <a href="https://api.whatsapp.com/send?phone=5521977519001&text=Olá%2C%20quero%20o%20plano%20Atmos%202%20telas%20-%20R%2470%20mensal" target="_blank" class="btn-zap-plano"><i class="fab fa-whatsapp"></i> Contratar</a>
+      </div>
+      <div class="plano-item">
+        <div class="plano-descricao"><span class="plano-nome">2 telas (6 meses)</span><span class="plano-detalhe">R$ 420</span></div>
+        <a href="https://api.whatsapp.com/send?phone=5521977519001&text=Olá%2C%20quero%20o%20plano%20Atmos%202%20telas%206%20meses%20-%20R%24420" target="_blank" class="btn-zap-plano"><i class="fab fa-whatsapp"></i> Contratar</a>
+      </div>
+      <div class="plano-item">
+        <div class="plano-descricao"><span class="plano-nome">2 telas (anual)</span><span class="plano-detalhe">R$ 1.640</span></div>
+        <a href="https://api.whatsapp.com/send?phone=5521977519001&text=Olá%2C%20quero%20o%20plano%20Atmos%202%20telas%20anual%20-%20R%241.640" target="_blank" class="btn-zap-plano"><i class="fab fa-whatsapp"></i> Contratar</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIVULGAÇÃO E PROGRAMA -->
+  <div class="divulgacao-box">
+    <h4><i class="fas fa-bullhorn" style="margin-right:10px;"></i> Divulgação em comerciais</h4>
+    <div class="lista-detalhe">
+      <span><i class="fas fa-tag"></i> Taxa mensal: R$ 100</span>
+      <span><i class="fas fa-tag"></i> Taxa anual: R$ 500</span>
+    </div>
+  </div>
+  <div class="programa-box">
+    <h4><i class="fas fa-tv" style="margin-right:10px;"></i> Programa na TV</h4>
+    <div class="lista-detalhe" style="flex-direction:column; gap:0.6rem;">
+      <span><i class="fas fa-clock"></i> 1 hora no ar: R$ 50 / mês</span>
+      <span><i class="fas fa-clock"></i> 2 horas no ar: R$ 100 / mês</span>
+      <span><i class="fas fa-clock"></i> 3 horas no ar: R$ 150 / mês</span>
+      <div class="destaque-dia"><i class="fas fa-calendar-alt"></i> Seu programa na hora certa, escolha seu dia da semana</div>
+    </div>
+  </div>
+
+  <!-- APLICATIVOS ANDROID -->
+  <div class="app-section">
+    <h4><i class="fab fa-android"></i> Aplicativos Android</h4>
+    <div class="app-grid">
+      <a href="https://topflash.xyz/XPlayer.apk" target="_blank" class="app-item"><span><i class="fas fa-play"></i> Xplayer</span><span class="codigo">Código: 4780769</span></a>
+      <a href="https://od.lk/d/MjBfMzY1Mzc0NjVf/LegacyPlayer.apk" target="_blank" class="app-item"><span><i class="fas fa-play"></i> Legacy Player</span><span class="codigo">Código: 6624944</span></a>
+      <a href="https://od.lk/s/MjBfMzY1NTI4MTJf/Legacy%20Player.apk" target="_blank" class="app-item"><span><i class="fas fa-play"></i> Legacyplay 2</span><span class="codigo">Código: 7041861</span></a>
+      <a href="https://topflash.xyz/tvnovajuarez.apk" target="_blank" class="app-item"><span><i class="fas fa-tv"></i> tvnovajuarez</span><span class="codigo">Código: 3676351</span></a>
+      <a href="https://od.lk/d/MjBfMzY1NTcwODBf/XCV10.apk" target="_blank" class="app-item"><span><i class="fas fa-play"></i> Xc v10</span><span class="codigo">Código: 4347062</span></a>
+      <a href="https://od.lk/d/MjBfMzY1NTcxMjRf/XCV10%20LITE.apk" target="_blank" class="app-item"><span><i class="fas fa-play"></i> Xc v10 lite</span><span class="codigo">Código: 6992837</span></a>
+      <a href="https://od.lk/d/MjBfMzY1ODIwNDNf/HDTV%20PLUSred.apk" target="_blank" class="app-item"><span><i class="fas fa-play"></i> Hdtv plus red</span><span class="codigo">Código: 1974628</span></a>
+      <a href="https://od.lk/d/MjBfMzYyMjA3NjFf/zonatvplus.apk" target="_blank" class="app-item"><span><i class="fas fa-play"></i> Zona tv dual tec</span><span class="codigo">Código: 7676493</span></a>
+      <a href="https://topflash.xyz/dualmax.apk" target="_blank" class="app-item"><span><i class="fas fa-play"></i> Dual max</span><span class="codigo">Código: 5350248</span></a>
+      <a href="https://od.lk/d/MjBfMzY0Nzg4OTNf/UnitV%20Pro.apk" target="_blank" class="app-item"><span><i class="fas fa-play"></i> Unitv pro</span><span class="codigo">Código: 1396278</span></a>
+      <a href="https://topflash.xyz/dflix.apk" target="_blank" class="app-item"><span><i class="fas fa-play"></i> Dflix</span><span class="codigo">Código: 2965021</span></a>
+      <a href="https://od.lk/d/MjBfMzYxNzc3ODBf/hdtvpluslite.apk" target="_blank" class="app-item"><span><i class="fas fa-play"></i> Hdtv plus</span><span class="codigo">Código: 2655035</span></a>
+      <a href="https://topflash.xyz/dualplus.apk" target="_blank" class="app-item"><span><i class="fas fa-play"></i> Dual plus</span><span class="codigo">Código: 5513290</span></a>
+      <a href="https://od.lk/d/MjBfMzYzNjY2ODVf/DualPlay.apk" target="_blank" class="app-item"><span><i class="fas fa-play"></i> Dual play</span><span class="codigo">Código: 9835050</span></a>
+      <a href="https://topflash.xyz/liveplustv.apk" target="_blank" class="app-item"><span><i class="fas fa-play"></i> Live + tv</span><span class="codigo">Código: 9309079</span></a>
+      <a href="https://od.lk/d/MjBfMzYxODYzOTNf/smarttvdual.apk" target="_blank" class="app-item"><span><i class="fas fa-play"></i> Smarters pro</span><span class="codigo">Código: 6275805</span></a>
+      <a href="https://topflash.xyz/navegador.apk" target="_blank" class="app-item"><span><i class="fas fa-globe"></i> Navegador</span><span class="codigo">Sem código</span></a>
+      <a href="https://topflash.xyz/mxplayer.apk" target="_blank" class="app-item"><span><i class="fas fa-play"></i> Mx player</span><span class="codigo">Código: 2375265</span></a>
+      <a href="https://play.google.com/store/apps/details?id=link.ntdev.ntdw" target="_blank" class="app-item"><span><i class="fas fa-play"></i> NTDev</span><span class="codigo">Play Store</span></a>
+      <a href="https://play.google.com/store/apps/details?id=com.esaba.downloader" target="_blank" class="app-item"><span><i class="fas fa-download"></i> Downloader</span><span class="codigo">Play Store</span></a>
+      <a href="https://wb.cdnlink.com.br/centraliptvbr" target="_blank" class="app-item"><span><i class="fas fa-play"></i> Central IPTV BR</span><span class="codigo">Web</span></a>
+      <a href="https://play.google.com/store/search?q=Assistir-plus" target="_blank" class="app-item"><span><i class="fas fa-play"></i> Assistir-plus</span><span class="codigo">Play Store</span></a>
+      <a href="https://play.google.com/store/search?q=PLAYSIM" target="_blank" class="app-item"><span><i class="fas fa-play"></i> PLAYSIM</span><span class="codigo">Play Store</span></a>
+      <a href="https://play.google.com/store/search?q=lazer+play" target="_blank" class="app-item"><span><i class="fas fa-play"></i> Lazer Play</span><span class="codigo">Play Store</span></a>
+      <a href="https://play.google.com/store/search?q=funplay" target="_blank" class="app-item"><span><i class="fas fa-play"></i> Fun Play</span><span class="codigo">Play Store</span></a>
+      <a href="https://play.google.com/store/search?q=super+play" target="_blank" class="app-item"><span><i class="fas fa-play"></i> Super Play</span><span class="codigo">Play Store</span></a>
+      <a href="https://play.google.com/store/search?q=coreplay" target="_blank" class="app-item"><span><i class="fas fa-play"></i> Coreplay</span><span class="codigo">Play Store</span></a>
+      <a href="https://play.google.com/store/search?q=vizzionplay" target="_blank" class="app-item"><span><i class="fas fa-play"></i> Vizzionplay</span><span class="codigo">Play Store</span></a>
+      <a href="https://play.google.com/store/search?q=ultraplay" target="_blank" class="app-item"><span><i class="fas fa-play"></i> Ultraplay</span><span class="codigo">Play Store</span></a>
+      <a href="https://play.google.com/store/search?q=magicplay" target="_blank" class="app-item"><span><i class="fas fa-play"></i> Magicplay</span><span class="codigo">Play Store</span></a>
+      <a href="https://play.google.com/store/search?q=boxplay" target="_blank" class="app-item"><span><i class="fas fa-play"></i> Boxplay</span><span class="codigo">Play Store</span></a>
+      <a href="https://play.google.com/store/search?q=epicplay" target="_blank" class="app-item"><span><i class="fas fa-play"></i> Epicplay</span><span class="codigo">Play Store</span></a>
+      <a href="https://play.google.com/store/search?q=focoxplay" target="_blank" class="app-item"><span><i class="fas fa-play"></i> Focoxplay</span><span class="codigo">Play Store</span></a>
+      <a href="https://play.google.com/store/search?q=Orion+play" target="_blank" class="app-item"><span><i class="fas fa-play"></i> Orion play</span><span class="codigo">Play Store</span></a>
+      <a href="https://play.google.com/store/search?q=xciptv+player" target="_blank" class="app-item"><span><i class="fas fa-play"></i> XCIPTV player</span><span class="codigo">Play Store</span></a>
+      <a href="https://play.google.com/store/search?q=smarters+player+lite" target="_blank" class="app-item"><span><i class="fas fa-play"></i> Smarters player lite</span><span class="codigo">Play Store</span></a>
+      <a href="https://play.google.com/store/search?q=ssiptv" target="_blank" class="app-item"><span><i class="fas fa-play"></i> SSIPTV</span><span class="codigo">Play Store</span></a>
+      <a href="https://play.google.com/store/search?q=quickplayer" target="_blank" class="app-item"><span><i class="fas fa-play"></i> Quickplayer</span><span class="codigo">Play Store</span></a>
+      <a href="https://play.google.com/store/search?q=pppowerplay" target="_blank" class="app-item"><span><i class="fas fa-play"></i> PPPowerplay</span><span class="codigo">Play Store</span></a>
+      <a href="https://play.google.com/store/search?q=iboplayer" target="_blank" class="app-item"><span><i class="fas fa-play"></i> IBOplayer</span><span class="codigo">Play Store</span></a>
+      <a href="https://play.google.com/store/search?q=ibo+revenda" target="_blank" class="app-item"><span><i class="fas fa-play"></i> IBO revenda</span><span class="codigo">Play Store</span></a>
+      <a href="https://play.google.com/store/search?q=clouddy" target="_blank" class="app-item"><span><i class="fas fa-play"></i> Clouddy</span><span class="codigo">Play Store</span></a>
+      <a href="https://play.google.com/store/search?q=GPC+PRO+Android" target="_blank" class="app-item"><span><i class="fas fa-play"></i> GPC PRO Android</span><span class="codigo">Play Store</span></a>
+      <a href="https://channelstore.roku.com/search?keyword=GPC+PRO" target="_blank" class="app-item"><span><i class="fas fa-play"></i> GPC PRO Roku</span><span class="codigo">Roku</span></a>
+      <a href="https://play.google.com/store/search?q=VU+revenda" target="_blank" class="app-item"><span><i class="fas fa-play"></i> VU revenda</span><span class="codigo">Play Store</span></a>
+      <a href="https://play.google.com/store/search?q=UNI+revenda" target="_blank" class="app-item"><span><i class="fas fa-play"></i> UNI revenda</span><span class="codigo">Play Store</span></a>
+      <a href="https://play.google.com/store/search?q=Facilita+X+zone" target="_blank" class="app-item"><span><i class="fas fa-play"></i> Facilita X zone</span><span class="codigo">Play Store</span></a>
+      <a href="https://play.google.com/store/search?q=VU+iptv+player" target="_blank" class="app-item"><span><i class="fas fa-play"></i> VU iptv player</span><span class="codigo">Play Store</span></a>
+      <a href="https://play.google.com/store/search?q=iptv+player" target="_blank" class="app-item"><span><i class="fas fa-play"></i> IPTV player</span><span class="codigo">Play Store</span></a>
+      <a href="https://play.google.com/store/search?q=central+xc" target="_blank" class="app-item"><span><i class="fas fa-play"></i> Central XC</span><span class="codigo">Play Store</span></a>
+      <a href="https://play.google.com/store/search?q=central+Live+xc" target="_blank" class="app-item"><span><i class="fas fa-play"></i> Central Live XC</span><span class="codigo">Play Store</span></a>
+      <a href="https://play.google.com/store/search?q=central+ultra" target="_blank" class="app-item"><span><i class="fas fa-play"></i> Central Ultra</span><span class="codigo">Play Store</span></a>
+      <a href="https://play.google.com/store/search?q=smarters+plus" target="_blank" class="app-item"><span><i class="fas fa-play"></i> Smarters Plus</span><span class="codigo">Play Store</span></a>
+      <a href="https://play.google.com/store/search?q=smarters+Max" target="_blank" class="app-item"><span><i class="fas fa-play"></i> Smarters Max</span><span class="codigo">Play Store</span></a>
+      <a href="https://play.google.com/store/search?q=iptv+easy+player" target="_blank" class="app-item"><span><i class="fas fa-play"></i> IPTV Easy Player</span><span class="codigo">Play Store</span></a>
+    </div>
+  </div>
+
+  <!-- COMPUTADOR E iOS -->
+  <div class="app-section">
+    <h4><i class="fas fa-desktop"></i> Computador e iOS</h4>
+    <div class="app-grid">
+      <a href="https://iptv-smarters-pro.br.uptodown.com/windows/download" target="_blank" class="app-item"><span><i class="fab fa-windows"></i> IPTV Smarters Pro</span><span class="codigo">Windows</span></a>
+      <a href="https://apps.apple.com/br/app/smarters-player-lite/id1628995509" target="_blank" class="app-item"><span><i class="fab fa-apple"></i> Smarters Player Lite</span><span class="codigo">iOS</span></a>
+      <a href="https://www.mediafire.com/file/y74vjjjd4dsyaf7/iptv-smarters-pro-1-1-2.exe/file" target="_blank" class="app-item"><span><i class="fas fa-play"></i> IPTV Smarters Pro (PC)</span><span class="codigo">Código: 650931</span></a>
+      <a href="http://tinyurl.com/topplustvpc" target="_blank" class="app-item"><span><i class="fas fa-play"></i> Rosadin TV</span><span class="codigo">Código: 513688</span></a>
+    </div>
+  </div>
+
+  <!-- SERVIÇOS: ATIVAÇÃO E SITES -->
+  <div class="servicos-box">
+    <h4><i class="fas fa-cogs"></i> Ativação de Aplicativos e Criação de Sites</h4>
+    
+    <div class="servico-item">
+      <div class="servico-desc">
+        <span class="servico-nome">Ativa GPC da TV Nova Juarez</span>
+        <span class="servico-detalhe">Todos os aplicativos do IBO Revenda (disponíveis na Play Store)</span>
+      </div>
+      <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+        <span style="background:#2c3a4b; padding:0.2rem 1rem; border-radius:30px; font-weight:600; color:#f5e56b;">R$ 30 / mês</span>
+        <a href="https://api.whatsapp.com/send?phone=5521977519001&text=Olá%2C%20quero%20ativar%20o%20GPC%20da%20TV%20Nova%20Juarez%20-%20R%2430%20mensal" target="_blank" class="btn-zap-servico"><i class="fab fa-whatsapp"></i> Contratar</a>
+      </div>
+    </div>
+
+    <div class="servico-item">
+      <div class="servico-desc">
+        <span class="servico-nome">Ativa AppStore da TV Nova Juarez</span>
+        <span class="servico-detalhe">Todos os aplicativos da Play Store</span>
+      </div>
+      <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+        <span style="background:#2c3a4b; padding:0.2rem 1rem; border-radius:30px; font-weight:600; color:#f5e56b;">R$ 20 / mês</span>
+        <a href="https://api.whatsapp.com/send?phone=5521977519001&text=Olá%2C%20quero%20ativar%20a%20AppStore%20da%20TV%20Nova%20Juarez%20-%20R%2420%20mensal" target="_blank" class="btn-zap-servico"><i class="fab fa-whatsapp"></i> Contratar</a>
+      </div>
+    </div>
+
+    <div class="servico-item">
+      <div class="servico-desc">
+        <span class="servico-nome">Criação de Sites para IPTV ou outros serviços</span>
+        <span class="servico-detalhe">Site profissional com todas as informações do seu negócio</span>
+      </div>
+      <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+        <span style="background:#2c3a4b; padding:0.2rem 1rem; border-radius:30px; font-weight:600; color:#f5e56b;">R$ 20 / mês</span>
+        <a href="https://api.whatsapp.com/send?phone=5521977519001&text=Olá%2C%20quero%20contratar%20a%20criação%20de%20site%20-%20R%2420%20mensal" target="_blank" class="btn-zap-servico"><i class="fab fa-whatsapp"></i> Contratar</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ONDE ASSISTIR -->
+  <div style="margin:1.5rem 0 1rem;">
+    <h4 style="color:#f1c40f; margin-bottom:0.8rem;"><i class="fas fa-play-circle"></i> Assista TV Nova Juarez nestes canais:</h4>
+    <div class="links-assistir">
+      <a href="https://player.webtvninjas.com.br/chat/tvnovajuarez" target="_blank">Chat</a>
+      <a href="https://tvnovajuarez.my.canva.site/green-and-cream-photographic-blogger-bio-link-website" target="_blank">Canva Site</a>
+      <a href="https://tnj-tv-nova-juarez.webnode.page/" target="_blank">Webnode</a>
+      <a href="https://canais.redeitv.com.br/canal/tv-nova-juarez-canal-2" target="_blank">RedeITV</a>
+      <a href="https://www.olhosnatv.com.br/2025/02/tv-nova-juarez.html" target="_blank">Olhos na TV</a>
+      <a href="https://share.google/mWcZctPQBSJ5mc3YS" target="_blank">CxTV (Google)</a>
+      <a href="https://clubecanais.com.br/channel.php?id=233" target="_blank">Clube Canais</a>
+      <a href="https://www.vidks.net/vid/tv-nova-juarez.ks" target="_blank">Vidks</a>
+      <a href="https://stmv2.webtvninjas.com.br/tvnovajuarez/tvnovajuarez/playlist.m3u8" target="_blank">Link direto .m3u8</a>
+    </div>
+  </div>
+
+  <!-- DADOS ADICIONAIS + CHAT -->
+  <div class="dados-adicionais">
+    <p><i class="fas fa-info-circle" style="color:#f1c40f;"></i> <strong>Dados TV Nova Juarez</strong> — Entre no chat oficial:</p>
+    <div class="badge-chat">
+      <a href="https://player.webtvninjas.com.br/chat/tvnovajuarez" target="_blank">
+        <i class="fas fa-comment-dots"></i> player.webtvninjas.com.br/chat/tvnovajuarez
+      </a>
+    </div>
+    <div style="margin-top:0.5rem; font-size:0.9rem; color:#aabacf;">
+      <i class="fas fa-hashtag"></i> TV Nova Juarez · @tvnovajuarez_tnj
+    </div>
+  </div>
+
+  <!-- RODAPÉ -->
+  <div class="footer">
+    <i class="far fa-copyright"></i> Todos os direitos são reservados pela <strong>TV Nova Juarez</strong> · 2026
+  </div>
+
+</div>
+</body>
+</html>
